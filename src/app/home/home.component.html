@@ -1,0 +1,7 @@
+<section><div><h1>Everyday math,<br><em>made simple.</em></h1>
+<p>Free calculators for money, math and daily life.</p>
+<label class="search"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg><input #search type="search" placeholder="Search calculators..." aria-label="Search calculators" (input)="q=search.value;group='All'"><button (click)="search.focus()" aria-label="Focus search">/</button></label></div>
+<img src="hero.svg" alt=""></section>
+<div class="heading" id="browse"><h2>{{q||group!='All'?'Search results':'Explore calculators'}}</h2><span>{{filtered.length}} calculators</span></div>
+<nav>@for(g of groups;track g){<button [class.active]="group===g" (click)="group=g">{{g}}</button>}</nav>
+<div class="grid">@for(c of filtered;track c.i){<a class="card" [routerLink]="['/', c.path]"><div class="top"><b [class]="'icon '+c.group">{{icons[c.i] || symbols[c.group]}}</b><small>{{c.group}}</small></div><h3>{{c.name}} Calculator</h3><p>{{c.desc}}</p></a>}@empty{<p>No matches. Try a shorter search.</p>}</div>

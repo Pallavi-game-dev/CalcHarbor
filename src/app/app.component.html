@@ -1,0 +1,13 @@
+<header><div>
+<a class="logo" routerLink="/"><b>+ −<br>× =</b>Calc<em>Harbor</em></a>
+<a routerLink="/" fragment="browse">Calculators</a>
+<a [routerLink]="['/', active]" fragment="about">About</a>
+<button aria-label="Toggle dark mode" (click)="toggleTheme()"></button>
+</div></header>
+<main>
+@if(active){<a routerLink="/" fragment="browse">All calculators</a>}
+<router-outlet />
+<footer id="about"><h3>About CalcHarbor</h3>
+<p>Free tools for everyday calculations. Your numbers stay in this browser. Only your theme preference is saved. Financial results are estimates.</p>
+@for(c of tools;track c.path){@if(c.path!==active){<a [routerLink]="['/',c.path]">{{c.name}}</a>}}
+</footer></main>
