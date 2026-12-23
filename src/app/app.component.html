@@ -7,7 +7,10 @@
 <main>
 @if(active){<a routerLink="/" fragment="browse">All calculators</a>}
 <router-outlet />
-<footer id="about"><h3>About CalcHarbor</h3>
+<footer id="about"><h3>About CalcHarbor</h3><p>CalculatorHub | Version 1.0.1</p>
 <p>Free tools for everyday calculations. Your numbers stay in this browser. Only your theme preference is saved. Financial results are estimates.</p>
 @for(c of tools;track c.path){@if(c.path!==active){<a [routerLink]="['/',c.path]">{{c.name}}</a>}}
-</footer></main>
+</footer>
+<footer id="about"><p>CalculatorHub | Version 1.0.1</p>
+</footer>
+</main>
